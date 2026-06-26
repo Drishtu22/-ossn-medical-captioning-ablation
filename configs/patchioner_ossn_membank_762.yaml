@@ -1,0 +1,14 @@
+decap_weights: coco_karpathy-009.pt
+prefix_size: 768
+linear_talk2dino: false
+support_memory_size: 762
+dino_model: dinov2_vitb14_reg
+normalize: true
+kkv_attention: false
+projection_type: coco
+hf_repo_id: Ruggero1912/Patch-ioner_talk2dino_decap_COCO_Captions
+memory_bank_hf_repo_id: Ruggero1912/Patch-ioner_talk2dino_decap_COCO_Captions
+metadata:
+  model_type: decap
+  framework: patch-ioner
+  description: Patch-ioner with OSSN memory bank

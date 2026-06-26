@@ -1,0 +1,12 @@
+torch>=2.0.0
+torchvision
+transformers>=4.30.0
+pycocotools
+pycocoevalcap
+h5py
+pillow
+tqdm
+openpyxl
+pandas
+scipy
+git+https://github.com/openai/CLIP.git

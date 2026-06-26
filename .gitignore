@@ -1,0 +1,10 @@
+*.pt
+*.pkl
+*.h5
+*.xlsx
+__pycache__/
+*.pyc
+.env
+data/
+models/
+/tmp/

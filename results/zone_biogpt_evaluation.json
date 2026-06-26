@@ -1,0 +1,547 @@
+{
+  "experiment": "Zone-Aware BioGPT \u2014 Core/Boundary/Margin with BioGPT decoder",
+  "test_dataset": "32 OSSN images (never seen during training)",
+  "model": "ZoneAwareDeCapBioGPT (DINOv2 zones + BioGPT)",
+  "epochs": 100,
+  "best_val_loss": 0.1356,
+  "zone_weights": {
+    "core": 0.3311,
+    "boundary": 0.3305,
+    "margin": 0.3384
+  },
+  "timestamp": "2026-06-26 10:34:22",
+  "aggregate_scores": {
+    "gpt2_global": {
+      "Bleu_1": 0.5269,
+      "Bleu_2": 0.3559,
+      "Bleu_3": 0.2671,
+      "Bleu_4": 0.2144,
+      "METEOR": 0.2674,
+      "ROUGE_L": 0.4375,
+      "CIDEr": 0.6387,
+      "CLIP-S": 0.8033
+    },
+    "biogpt_global": {
+      "Bleu_1": 0.5172,
+      "Bleu_2": 0.3309,
+      "Bleu_3": 0.2358,
+      "Bleu_4": 0.1803,
+      "METEOR": 0.2573,
+      "ROUGE_L": 0.4135,
+      "CIDEr": 0.5086,
+      "CLIP-S": 0.8045
+    },
+    "zone_gpt2": {
+      "Bleu_1": 0.5399,
+      "Bleu_2": 0.3533,
+      "Bleu_3": 0.2459,
+      "Bleu_4": 0.182,
+      "METEOR": 0.2761,
+      "ROUGE_L": 0.4422,
+      "CIDEr": 0.5386,
+      "CLIP-S": 0.8059
+    },
+    "zone_biogpt": {
+      "Bleu_1": 0.47094430992679065,
+      "Bleu_2": 0.27337563091875583,
+      "Bleu_3": 0.15901917428242346,
+      "Bleu_4": 0.09837135098739411,
+      "METEOR": 0.23112792463436335,
+      "ROUGE_L": 0.35363829873034724,
+      "CIDEr": 0.2831719651597079,
+      "CLIP-S": 0.79241943359375
+    },
+    "improvement_over_baseline": {
+      "Bleu_1": -0.056,
+      "Bleu_2": -0.0825,
+      "Bleu_3": -0.1081,
+      "Bleu_4": -0.116,
+      "METEOR": -0.0363,
+      "ROUGE_L": -0.0839,
+      "CIDEr": -0.3555,
+      "CLIP-S": -0.0109
+    }
+  },
+  "per_image_results": [
+    {
+      "image": "Nand-IM000005_JPG.rf.3ae1055cea55bfb08a7fb2094f8d1fc9.jpg",
+      "predicted": "This image reveals the conjunctiva with noticeable redness and visible neovascularization. The cornea appears clear with no visible lesions or opacities.",
+      "ground_truth": "The image shows the conjunctiva with prominent vascularization and a slightly elevated, opaque lesion near the limbus. The surface texture appears irregular with a reddish hue.",
+      "scores": {
+        "Bleu_1": 0.30023909625533385,
+        "Bleu_2": 0.15382676186704744,
+        "Bleu_3": 0.09938074520839466,
+        "Bleu_4": 1.4398183308873738e-05,
+        "METEOR": 0.13894198850499734,
+        "ROUGE_L": 0.33401779603011633,
+        "CIDEr": 0.07191535940877013,
+        "CLIP-S": 0.8056640625
+      }
+    },
+    {
+      "image": "Hemant-IM000006_JPG.rf.f74eb69492cb6ac7212682c300d54482.jpg",
+      "predicted": "This image reveals a elevated lesion located on the conjunctiva near the limbus. It appears to have a rosy hue with increased vascularity and a smooth appearance.",
+      "ground_truth": "The image shows a slightly elevated, whitish lesion located at the limbus, with a smooth surface texture. There is visible vascularization adjacent to the lesion on the conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.49966541552661775,
+        "Bleu_2": 0.30429546717461975,
+        "Bleu_3": 0.15282297819056775,
+        "Bleu_4": 1.945662186341411e-05,
+        "METEOR": 0.23872576895952116,
+        "ROUGE_L": 0.36244800950683304,
+        "CIDEr": 0.47987733895858226,
+        "CLIP-S": 0.78125
+      }
+    },
+    {
+      "image": "Radha-IM000031_JPG.rf.51d67c3431906b1edf2565c0cfd1a3cc.jpg",
+      "predicted": "This image reveals the conjunctiva with a protruding, opaque lesion. The lesion surface appears smooth with visible vascularization extending from the conjunctiva.",
+      "ground_truth": "The image shows a slightly elevated, opaque lesion located at the limbus, extending into the cornea. The surface appears irregular with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.5646508850162908,
+        "Bleu_2": 0.3205826582564411,
+        "Bleu_3": 0.1699690312633494,
+        "Bleu_4": 2.2292243823989017e-05,
+        "METEOR": 0.2641853680385844,
+        "ROUGE_L": 0.4426705370101597,
+        "CIDEr": 0.36598578453378683,
+        "CLIP-S": 0.8193359375
+      }
+    },
+    {
+      "image": "Hassan-IM000019_JPG.rf.8c2e2cec09b163ac2a0e9c42df6f3dcb.jpg",
+      "predicted": "This image reveals the cornea with a central area of opacity and a slightly elevated lesion. There is notable vascular involvement extending across the corneal surface.",
+      "ground_truth": "The image shows the conjunctiva with prominent vascularization and a clear, elevated lesion near the limbus. The lesion appears translucent with a smooth surface texture.",
+      "scores": {
+        "Bleu_1": 0.3846153846005918,
+        "Bleu_2": 0.2148344622034018,
+        "Bleu_3": 1.2435565865487868e-06,
+        "Bleu_4": 3.0238984686568405e-09,
+        "METEOR": 0.16884482007343501,
+        "ROUGE_L": 0.35419354838709677,
+        "CIDEr": 0.10036940563909219,
+        "CLIP-S": 0.74658203125
+      }
+    },
+    {
+      "image": "Kamla-IM000003_JPG.rf.148543685d45086f25b6e271af495d77.jpg",
+      "predicted": "This image reveals an protruding, opaque lesion located at the limbus, extending onto the cornea. The surface appears irregular with notable vascular involvement in the surrounding conjunctiva.",
+      "ground_truth": "The image shows a raised lesion on the conjunctiva with a white, opaque appearance. The surface texture appears irregular, and there is visible vascularization surrounding the area.",
+      "scores": {
+        "Bleu_1": 0.48148148144581626,
+        "Bleu_2": 0.1924500897154827,
+        "Bleu_3": 1.139983964365022e-06,
+        "Bleu_4": 2.802988050631768e-09,
+        "METEOR": 0.23311652859239732,
+        "ROUGE_L": 0.2962962962962963,
+        "CIDEr": 0.2683090339710138,
+        "CLIP-S": 0.73681640625
+      }
+    },
+    {
+      "image": "Islam-IM000000_JPG.rf.428f36ab3b7ea23f274215042dc1cd24.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located on the conjunctiva near the limbus. The lesion surface appears smooth with visible vascularization.",
+      "ground_truth": "The image shows the conjunctiva with visible vascularization and a smooth surface texture. The area appears slightly elevated with a reddish hue.",
+      "scores": {
+        "Bleu_1": 0.5454545454049587,
+        "Bleu_2": 0.2791452630938624,
+        "Bleu_3": 0.1573536579032147,
+        "Bleu_4": 2.1279882818433212e-05,
+        "METEOR": 0.24458659643348904,
+        "ROUGE_L": 0.2727272727272727,
+        "CIDEr": 0.09084044972217391,
+        "CLIP-S": 0.7802734375
+      }
+    },
+    {
+      "image": "NAFEESA_NAFESSA_OS_2023-07-12_01-31-27_002_jpg.rf.6f71e1e218de07251fe4ace049bd7198.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, extending onto the cornea. The lesion surface appears smooth with visible vascularization on the conjunctiva.",
+      "ground_truth": "The image shows an elevated, pinkish lesion located on the conjunctiva near the limbus. The surface appears irregular with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.5769230769008876,
+        "Bleu_2": 0.40191847621848265,
+        "Bleu_3": 0.23788381719511645,
+        "Bleu_4": 2.7659333771195077e-05,
+        "METEOR": 0.3281915940449541,
+        "ROUGE_L": 0.47724039829302983,
+        "CIDEr": 0.20404693072846175,
+        "CLIP-S": 0.76708984375
+      }
+    },
+    {
+      "image": "Nihar-IM000007_JPG.rf.d0a8c233ea3e8c69db322e313c1ea826.jpg",
+      "predicted": "This image reveals a slightly elevated, chalky white lesion located at the limbus, extending onto the cornea. The lesion surface appears smooth with increased vascularity on the conjunctiva.",
+      "ground_truth": "The image shows a brownish, elevated lesion on the conjunctiva with a smooth surface texture. There is visible vascularization surrounding the lesion.",
+      "scores": {
+        "Bleu_1": 0.46428571426913273,
+        "Bleu_2": 0.22712838128148707,
+        "Bleu_3": 0.12565790685020078,
+        "Bleu_4": 1.6784459624551696e-05,
+        "METEOR": 0.2713011786896218,
+        "ROUGE_L": 0.2861930294906166,
+        "CIDEr": 0.10893598652552301,
+        "CLIP-S": 0.818359375
+      }
+    },
+    {
+      "image": "IM000001_JPG.rf.1bb7ab21ed233a5779b096b792d7561b.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion on the cornea with a pale appearance and irregular appearance. There is notable vascular involvement extending from the conjunctiva towards the lesion.",
+      "ground_truth": "The image shows an elevated lesion located on the conjunctiva with a pinkish-white color and irregular surface texture. There is visible vascularization with prominent red areas.",
+      "scores": {
+        "Bleu_1": 0.4137931034340072,
+        "Bleu_2": 0.2718301411002404,
+        "Bleu_3": 1.398761979412084e-06,
+        "Bleu_4": 3.2030559675850623e-09,
+        "METEOR": 0.17353308708189,
+        "ROUGE_L": 0.36724864539434077,
+        "CIDEr": 0.30837826364095816,
+        "CLIP-S": 0.7724609375
+      }
+    },
+    {
+      "image": "Hafeez-IM000001_JPG.rf.cde1e9b03d9ad96877aaf8e1bf9e7677.jpg",
+      "predicted": "This image reveals a conjunctival area with a slightly elevated lesion that appears grayish-blue in color. There is notable vascular involvement with a smooth appearance.",
+      "ground_truth": "The image shows a raised, opaque lesion located at the limbus, extending onto the cornea. The surface appears smooth with visible vascularization in the surrounding conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.26902104294112883,
+        "Bleu_2": 3.2817206928839918e-09,
+        "Bleu_3": 7.662453851052493e-12,
+        "Bleu_4": 3.743926282037834e-13,
+        "METEOR": 0.1645206539407648,
+        "ROUGE_L": 0.19538757206918642,
+        "CIDEr": 0.22849511555599025,
+        "CLIP-S": 0.78662109375
+      }
+    },
+    {
+      "image": "FAKEER-IM000002_JPG.rf.d1faea7a09cc7ab134e345f1aa6a65c3.jpg",
+      "predicted": "This image reveals a lesion located at the limbus, appearing slightly elevated with a opaque white opacity. The surface texture seems irregular, and there is visible neovascularization extending from the conjunctiva.",
+      "ground_truth": "The image shows a cloudy opacity in the cornea with a smooth surface. The conjunctiva appears red with visible vascularization and a slightly elevated area near the limbus.",
+      "scores": {
+        "Bleu_1": 0.4838709677263268,
+        "Bleu_2": 0.2540002539920509,
+        "Bleu_3": 1.3054395556610798e-06,
+        "Bleu_4": 2.985575568232099e-09,
+        "METEOR": 0.22781222590914224,
+        "ROUGE_L": 0.2736960179472799,
+        "CIDEr": 0.3536564651881272,
+        "CLIP-S": 0.8232421875
+      }
+    },
+    {
+      "image": "Anil-divan-IM000010_JPG.rf.3d6b7c9575c05442e89f69e83c572e0d.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, with a smooth surface and prominent blood vessels extending from the conjunctiva. The surrounding conjunctiva appears mildly injected with prominent blood vessels.",
+      "ground_truth": "The image shows a slightly elevated, yellowish lesion located near the limbus on the conjunctiva. The surrounding area exhibits visible vascularization with a smooth surface texture.",
+      "scores": {
+        "Bleu_1": 0.4242424242295685,
+        "Bleu_2": 0.32566947362944193,
+        "Bleu_3": 0.23919428592205194,
+        "Bleu_4": 0.17379620368624837,
+        "METEOR": 0.246826969325155,
+        "ROUGE_L": 0.3810335036910846,
+        "CIDEr": 0.3025685764572323,
+        "CLIP-S": 0.7646484375
+      }
+    },
+    {
+      "image": "Mahaveer-IM000002_JPG.rf.9a1912d1f7b57734f07ceb8702b20d20.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, extending onto the cornea. The lesion surface appears smooth with visible vascularization on the conjunctiva.",
+      "ground_truth": "The image shows a raised, pink lesion located on the conjunctiva with a smooth surface texture. There is visible vascularization within the lesion, and it appears adjacent to the limbus.",
+      "scores": {
+        "Bleu_1": 0.5935873286038756,
+        "Bleu_2": 0.3494947559671843,
+        "Bleu_3": 0.16341246581384133,
+        "Bleu_4": 2.0082986418793613e-05,
+        "METEOR": 0.3017680207077744,
+        "ROUGE_L": 0.3173410404624277,
+        "CIDEr": 0.12343771048759156,
+        "CLIP-S": 0.796875
+      }
+    },
+    {
+      "image": "Mukhtar-IM000029_JPG.rf.2162f5c487f45b54be0c7c0bc96e10d3.jpg",
+      "predicted": "This image reveals an protruding, opaque lesion located at the limbus, extending onto the cornea. The lesion surface appears smooth with visible blood vessel proliferation on the conjunctiva.",
+      "ground_truth": "The image shows an elevated, opaque lesion located on the cornea, with a whitish appearance. There is visible vascularization around the limbus and conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.4999999999821429,
+        "Bleu_2": 0.30429030971402354,
+        "Bleu_3": 0.15271005450670214,
+        "Bleu_4": 1.9427446513107764e-05,
+        "METEOR": 0.2693722918000546,
+        "ROUGE_L": 0.42902813299232734,
+        "CIDEr": 0.25615923068821606,
+        "CLIP-S": 0.75
+      }
+    },
+    {
+      "image": "Push-IM000011_JPG.rf.b70044fb847cec7100b51e0295610651.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, with a smooth appearance. There is prominent blood vessels surrounding the area.",
+      "ground_truth": "The image shows a raised, opaque lesion located at the limbus, extending onto the cornea. The lesion has a smooth surface texture with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.47828710536301156,
+        "Bleu_2": 0.3458010058541866,
+        "Bleu_3": 0.2753654748718523,
+        "Bleu_4": 0.23148014525537675,
+        "METEOR": 0.2283605550080551,
+        "ROUGE_L": 0.41355932203389834,
+        "CIDEr": 0.4018786121603597,
+        "CLIP-S": 0.7783203125
+      }
+    },
+    {
+      "image": "NATH_DUDH_OS_2023-04-06_15-14-26_001_jpg.rf.2060bbec66759ea570a06e5f1f1df978.jpg",
+      "predicted": "This image reveals a protruding, white lesion located at the limbus, adjacent to the cornea. The surface appears smooth, with visible vascularization in the surrounding conjunctiva.",
+      "ground_truth": "The image shows a slightly elevated, opaque lesion located on the cornea, with a bluish hue. The surrounding conjunctiva appears mildly vascularized with visible blood vessels.",
+      "scores": {
+        "Bleu_1": 0.49999999996153843,
+        "Bleu_2": 0.3162277659922694,
+        "Bleu_3": 0.1609148974216392,
+        "Bleu_4": 2.0630760172902406e-05,
+        "METEOR": 0.24033142798103535,
+        "ROUGE_L": 0.38461538461538464,
+        "CIDEr": 0.3212165162639258,
+        "CLIP-S": 0.7666015625
+      }
+    },
+    {
+      "image": "SHAKIR_SHAKIR_OS_2023-05-13_16-00-06_002_jpg.rf.4f3407ae7e1ce0406b4e13261058e798.jpg",
+      "predicted": "This image reveals an protruding lesion on the conjunctiva with a pale pink hue and a glossy surface texture. Notably, there is neovascularization present.",
+      "ground_truth": "The image shows an elevated, pink lesion located on the conjunctiva near the limbus. The surface appears irregular with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.37499999998437505,
+        "Bleu_2": 0.18057877962096616,
+        "Bleu_3": 0.11401716778849573,
+        "Bleu_4": 1.6299446730562733e-05,
+        "METEOR": 0.19276141488242715,
+        "ROUGE_L": 0.3148967551622419,
+        "CIDEr": 0.4706627570024844,
+        "CLIP-S": 0.81982421875
+      }
+    },
+    {
+      "image": "GUPTA_SUBHASH_OS_2023-05-11_13-33-06_004_jpg.rf.001899ec0cc1c73426f5d0b045170150.jpg",
+      "predicted": "This image reveals a raised, opaque lesion located at the limbus, extending onto the cornea. The lesion surface appears irregular with notable vascular involvement on the conjunctiva.",
+      "ground_truth": "The image shows a raised, pinkish lesion located at the limbus, extending onto the cornea. The surface appears smooth with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.62962962960631,
+        "Bleu_2": 0.516121852241944,
+        "Bleu_3": 0.44010012396447884,
+        "Bleu_4": 0.39708667866709274,
+        "METEOR": 0.39228549604038976,
+        "ROUGE_L": 0.665303340149966,
+        "CIDEr": 1.3637295285854467,
+        "CLIP-S": 0.8515625
+      }
+    },
+    {
+      "image": "VERMA_AWADHESH_OD_2023-06-09_09-34-50_001_jpg.rf.33d2164938fa07b3adbe8ce9ee5fa015.jpg",
+      "predicted": "This image reveals the conjunctiva with increased vascularity and a nodular, reddish area. The surface appears smooth with prominent blood vessels.",
+      "ground_truth": "The image shows a slightly elevated lesion located on the conjunctiva near the limbus. It appears whitish and opaque with a smooth surface texture and visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.3578463300017699,
+        "Bleu_2": 0.11595546373078001,
+        "Bleu_3": 8.101800878882664e-07,
+        "Bleu_4": 2.1706860395387134e-09,
+        "METEOR": 0.1680242253939662,
+        "ROUGE_L": 0.24448897795591182,
+        "CIDEr": 0.061341275345842265,
+        "CLIP-S": 0.828125
+      }
+    },
+    {
+      "image": "Khalid-M-IM000002_JPG.rf.dd4e14b7ce18ae599fb5795b3bda27f0.jpg",
+      "predicted": "This image reveals a conjunctival area with a slightly elevated lesion that appears grayish-blue in color. There is notable vascular involvement with a smooth appearance.",
+      "ground_truth": "The image shows a raised, opaque lesion located at the limbus, extending onto the cornea. The surface appears irregular with visible vascularization on the conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.19999999998400003,
+        "Bleu_2": 2.8867513457147836e-09,
+        "Bleu_3": 7.1290277618093336e-12,
+        "Bleu_4": 3.5823421188326384e-13,
+        "METEOR": 0.14408673530424043,
+        "ROUGE_L": 0.2,
+        "CIDEr": 0.015750075731184025,
+        "CLIP-S": 0.79296875
+      }
+    },
+    {
+      "image": "Ganga-IM000002-1-_JPG.rf.fcd3ac0fbe4e8203ab0b45cf8464c40d.jpg",
+      "predicted": "This image reveals a nodular lesion located at the limbus, extending onto the cornea. It appears opaque with a regular surface and is accompanied by visible vascularization.",
+      "ground_truth": "The image shows the conjunctiva with visible vascularization and a slightly elevated, translucent lesion near the limbus. The surface appears smooth with a glossy texture.",
+      "scores": {
+        "Bleu_1": 0.4814814814636489,
+        "Bleu_2": 0.2357022603866183,
+        "Bleu_3": 1.3049558803393822e-06,
+        "Bleu_4": 3.1020161968851166e-09,
+        "METEOR": 0.2152473920586656,
+        "ROUGE_L": 0.34857142857142853,
+        "CIDEr": 0.05178600256871481,
+        "CLIP-S": 0.7841796875
+      }
+    },
+    {
+      "image": "VERMA_AWADHESH_OD_2023-05-25_17-29-06_005_jpg.rf.90a8677b5a1aa9eb88f77e2007c082fb.jpg",
+      "predicted": "This image reveals the conjunctiva with increased vascularity and a raised, translucent area. The surface appears smooth with a reddish hue.",
+      "ground_truth": "The image shows a slightly elevated lesion located at the limbus, with a pinkish hue and a smooth surface texture. There is visible vascularization surrounding the area.",
+      "scores": {
+        "Bleu_1": 0.3936309630019469,
+        "Bleu_2": 0.1719897469381373,
+        "Bleu_3": 1.053713292716784e-06,
+        "Bleu_4": 2.643642245906548e-09,
+        "METEOR": 0.20670493317477415,
+        "ROUGE_L": 0.24448897795591182,
+        "CIDEr": 0.3716530695311781,
+        "CLIP-S": 0.8056640625
+      }
+    },
+    {
+      "image": "NAFEESA_NAFESSA_OS_2023-06-28_15-22-56_006_jpg.rf.ee7486213d2e230fe449a6f6637397db.jpg",
+      "predicted": "This image reveals a corneal region with an protruding, opaque lesion. The surface appears irregular, accompanied by visible vascularization extending towards the limbus.",
+      "ground_truth": "The image shows an elevated lesion located at the limbus, extending onto the conjunctiva. The lesion appears pinkish with a slightly irregular surface texture and visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.511529546991718,
+        "Bleu_2": 0.19768525720729824,
+        "Bleu_3": 1.1607354936914237e-06,
+        "Bleu_4": 2.847148247233208e-09,
+        "METEOR": 0.24974580515761968,
+        "ROUGE_L": 0.3154492566257272,
+        "CIDEr": 0.28698743734735366,
+        "CLIP-S": 0.8193359375
+      }
+    },
+    {
+      "image": "devi_patari_OD_2023-03-10_15-35-59_001_jpg.rf.06ae9f63408d3d78873072f447592d6c.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, with a smooth surface and visible vascularization extending from the conjunctiva. The surrounding conjunctiva appears mildly injected with prominent blood vessels.",
+      "ground_truth": "The image shows a slightly elevated lesion located at the limbus, with a whitish opacity and a smooth surface texture. There is visible vascularization in the surrounding conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.562499999982422,
+        "Bleu_2": 0.4467625478717665,
+        "Bleu_3": 0.35978531603447617,
+        "Bleu_4": 0.2831053484650436,
+        "METEOR": 0.34393973906796194,
+        "ROUGE_L": 0.5398230088495575,
+        "CIDEr": 0.7020351440129656,
+        "CLIP-S": 0.828125
+      }
+    },
+    {
+      "image": "Hari-IM000003_JPG.rf.9ba789fb84096aaba65ba5bee65d89ea.jpg",
+      "predicted": "This image reveals an protruding lesion located on the conjunctiva near the limbus. It appears chalky white-yellowish with a smooth surface and is surrounded by visible vascularization.",
+      "ground_truth": "The image shows an elevated, white, opaque lesion located at the limbus, with a smooth surface. There is visible vascularization in the surrounding conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.5555555555349795,
+        "Bleu_2": 0.3580574370062001,
+        "Bleu_3": 0.2172693481609701,
+        "Bleu_4": 0.14377919099523268,
+        "METEOR": 0.3332506550624774,
+        "ROUGE_L": 0.5152696556205328,
+        "CIDEr": 0.2299566747525751,
+        "CLIP-S": 0.82763671875
+      }
+    },
+    {
+      "image": "kha_mustak-ahmad_OS_2023-04-07_10-53-34_002_jpg.rf.4b6b57b5e508636cbaed1ac392ae24aa.jpg",
+      "predicted": "This image reveals a conjunctival area with a slightly elevated lesion that appears grayish-blue in color. There is notable vascular involvement with a smooth appearance.",
+      "ground_truth": "The image shows a slightly elevated, pinkish lesion located at the limbus, extending onto the cornea. The surface appears smooth with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.3199999999872001,
+        "Bleu_2": 0.16329931617887722,
+        "Bleu_3": 0.10505425132095153,
+        "Bleu_4": 1.5151462449671721e-05,
+        "METEOR": 0.20329846574971655,
+        "ROUGE_L": 0.2938747419132829,
+        "CIDEr": 0.14491413186333507,
+        "CLIP-S": 0.8349609375
+      }
+    },
+    {
+      "image": "Saeedan-IM000001_JPG.rf.993e9737fb961fb788b0f063d76c17a2.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located on the cornea, extending towards the limbus. The surface appears irregular with increased vascularity.",
+      "ground_truth": "The image shows an elevated lesion located at the limbus, extending onto the cornea. The lesion appears pinkish with a smooth surface texture and visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.49267217881781844,
+        "Bleu_2": 0.24224157561810122,
+        "Bleu_3": 1.347415623691583e-06,
+        "Bleu_4": 3.2188232200902294e-09,
+        "METEOR": 0.25868998410435945,
+        "ROUGE_L": 0.3694481830417227,
+        "CIDEr": 0.25646279396574434,
+        "CLIP-S": 0.84521484375
+      }
+    },
+    {
+      "image": "Ram_Koja_OS_2023-08-04_10-36-24_013_jpg.rf.ef61d3f224f3f04ef10adf587db770d1.jpg",
+      "predicted": "This image reveals a conjunctival area with a slightly elevated lesion that appears grayish-blue in color. There is notable vascular involvement with a smooth appearance.",
+      "ground_truth": "The image shows a slightly elevated, opaque lesion located on the conjunctiva near the limbus. The surface appears irregular with visible vascularization surrounding the area.",
+      "scores": {
+        "Bleu_1": 0.3199999999744001,
+        "Bleu_2": 0.16329931617234525,
+        "Bleu_3": 0.10505425131674936,
+        "Bleu_4": 1.5151462449065662e-05,
+        "METEOR": 0.17397439561393138,
+        "ROUGE_L": 0.28,
+        "CIDEr": 0.3187877954006312,
+        "CLIP-S": 0.73974609375
+      }
+    },
+    {
+      "image": "Kishor-IM000006_JPG.rf.46fae987d90233b0d5e05b356c388d0b.jpg",
+      "predicted": "This image reveals an protruding lesion on the cornea with a central opacity and rough texture. There is prominent blood vessels extending towards the lesion.",
+      "ground_truth": "The image shows an elevated lesion located on the conjunctiva, appearing pink with a smooth surface texture. There is visible vascularization present.",
+      "scores": {
+        "Bleu_1": 0.4399999999824001,
+        "Bleu_2": 0.2708012801434743,
+        "Bleu_3": 0.1471830720269309,
+        "Bleu_4": 1.951136832159569e-05,
+        "METEOR": 0.1769495496752654,
+        "ROUGE_L": 0.43048694424841216,
+        "CIDEr": 0.2510811562019935,
+        "CLIP-S": 0.7392578125
+      }
+    },
+    {
+      "image": "NATH_DUDH_OS_2023-04-15_14-28-00_001_jpg.rf.80916b5b45419ebd625da524a4841595.jpg",
+      "predicted": "This image reveals a protruding, opaque lesion located at the limbus, extending onto the cornea. The surface appears irregular with notable vascular involvement on the conjunctiva.",
+      "ground_truth": "The image shows a raised, pink lesion located on the conjunctiva near the limbus. The surface appears smooth with visible vascularization.",
+      "scores": {
+        "Bleu_1": 0.5384615384408284,
+        "Bleu_2": 0.35948681369506397,
+        "Bleu_3": 0.2208317739180072,
+        "Bleu_4": 2.615858282472591e-05,
+        "METEOR": 0.29424073948857965,
+        "ROUGE_L": 0.4338549075391181,
+        "CIDEr": 0.1904173125957688,
+        "CLIP-S": 0.7646484375
+      }
+    },
+    {
+      "image": "xxIM000027_JPG.rf.28f0cc7bf7b68300b70399f5c88822f9.jpg",
+      "predicted": "This image reveals a pigmented, elevated lesion located at the limbus, extending onto the cornea. The lesion appears dark pigmented with an uneven surface and prominent blood vessels.",
+      "ground_truth": "The image shows a section of the conjunctiva with a flat, brownish area. There is visible vascularization with a smooth surface texture.",
+      "scores": {
+        "Bleu_1": 0.21428571427806126,
+        "Bleu_2": 2.8171808489925786e-09,
+        "Bleu_3": 6.733156396368322e-12,
+        "Bleu_4": 3.3241378433153395e-13,
+        "METEOR": 0.10816153677082549,
+        "ROUGE_L": 0.20442359249329758,
+        "CIDEr": 0.0003123214854889899,
+        "CLIP-S": 0.8291015625
+      }
+    },
+    {
+      "image": "Mukhtar-IM000029-1-_JPG.rf.873090e034a12f199b4ced9442bf3162.jpg",
+      "predicted": "This image reveals an protruding, opaque lesion located at the limbus, extending onto the cornea. The lesion surface appears irregular with visible blood vessel proliferation on the conjunctiva.",
+      "ground_truth": "The image shows a raised, opaque lesion on the cornea with a whitish color and an irregular surface texture. There is visible vascularization in the surrounding conjunctiva.",
+      "scores": {
+        "Bleu_1": 0.4999999999821429,
+        "Bleu_2": 0.23570226038694206,
+        "Bleu_3": 1.2880064829096323e-06,
+        "Bleu_4": 3.040559696786351e-09,
+        "METEOR": 0.23709681916821027,
+        "ROUGE_L": 0.3283492822966508,
+        "CIDEr": 0.35955462879014105,
+        "CLIP-S": 0.7529296875
+      }
+    }
+  ]
+}
